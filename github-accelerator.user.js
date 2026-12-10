@@ -2,7 +2,7 @@
 // @name         Github 镜像访问，加速下载
 // @icon         https://github.githubassets.com/favicon.ico
 // @namespace    https://github.com/jadezi/github-accelerator/
-// @version      2.0.9
+// @version      2.1.0
 // @description  GitHub 镜像，github 加速
 // @author       jadezi、wuyuehui
 // @license      GPL License
@@ -33,6 +33,7 @@
     const download_url = [
         'https://ghp.ci/',
         'https://github.moeyy.xyz/',
+        'https://rapidgit.jjda.de5.net/',
     ]
 
     function init() {
@@ -185,12 +186,13 @@
             $(this).find("li.Box-row").each(function () {
                 const href = $(this).find("a")[0].href
                 const li_obj= $(this)
-                const download_url1 = `${download_url[0]}/${href}`
-                const download_url2 = `${download_url[1]}/${href}`
+                const download_buttons = download_url.map((prefix, index) => {
+                    const margin = index === 0 ? ' mr-1' : ''
+                    return `<a class="btn btn-sm${margin}" style="line-height:17.5px" href="${prefix}${href}" rel="nofollow">快速下载${index + 1}</a>`
+                }).join('')
                 let download_template = `
                 <div class="mt-1" style="height:17.5px;position: relative;top: -4px;left: 10px;margin-top:0px !important">
-                    <a class="btn btn-sm mr-1" style="line-height:17.5px" href="${download_url1}" rel="nofollow">快速下载1</a>
-                    <a class="btn btn-sm" href="${download_url2}" rel="nofollow">快速下载2</a>
+                    ${download_buttons}
                 </div>
                 `
                 li_obj.find("#repo-content-pjax-container > div:nth-child(2) > div > div > div.Box-footer > div.mb-3 > details > div > div > ul > li:nth-child(2) > div.d-flex.flex-justify-start.col-12.col-lg-9").children().eq(0).before(download_template)
